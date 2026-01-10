@@ -89,12 +89,12 @@ export default function CartPage() {
                 <span>${getTotalPrice().toFixed(2)}</span>
               </div>
 
-              <button 
-                onClick={() => alert("Aquí iremos al Checkout en el próximo paso")}
-                className="w-full bg-black text-white py-3 rounded-md font-bold hover:bg-gray-800 transition"
+              <Link 
+                href="/checkout"
+                className="block w-full bg-black text-white py-3 rounded-md font-bold hover:bg-gray-800 transition text-center"
               >
                 Proceder al Pago
-              </button>
+              </Link>
             </div>
 
           </div>
