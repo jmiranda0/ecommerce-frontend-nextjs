@@ -1,6 +1,7 @@
 
 import AddToCartButton from "@/components/AddToCartButton";
 import CartCounter from "@/components/CartCounter";
+import Navbar from "@/components/Navbar";
 import Image from "next/image";
 import Link from 'next/link'
 
@@ -37,37 +38,7 @@ export default async function Home() {
     <div className="min-h-screen bg-white text-gray-900 font-sans">
      
       {/* 1. NAVBAR (Barra de Navegación) */}
-      <nav className="fixed top-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          {/* Logo */}
-          <div className="text-2xl font-bold tracking-tighter">
-            MI<span className="text-teal-600">TIENDA</span>
-          </div>
-
-          {/* Enlaces Desktop */}
-          <div className="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
-            <a href="#" className="hover:text-black transition">Novedades</a>
-            <a href="#" className="hover:text-black transition">Hombre</a>
-            <a href="#" className="hover:text-black transition">Mujer</a>
-            <a href="#" className="hover:text-black transition text-red-500">Rebajas</a>
-          </div>
-
-          {/* Iconos Derecha */}
-          <div className="flex items-center space-x-5">
-            <button className="text-gray-500 hover:text-black">
-              <span className="sr-only">Buscar</span>
-              🔍
-            </button>
-            <button className="text-gray-500 hover:text-black relative">
-              <Link href="/cart"> {/* Aprovechamos para hacerlo clickeable hacia el carrito */}
-                <span className="sr-only">Carrito</span>
-                🛒
-                <CartCounter />
-              </Link>
-            </button>
-          </div>
-        </div>
-      </nav>
+      <Navbar/>
 
       {/* 2. HERO SECTION (Banner) */}
       <section className="relative pt-32 pb-20 px-6 bg-gray-50">
