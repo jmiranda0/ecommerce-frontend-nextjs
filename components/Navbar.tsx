@@ -44,9 +44,11 @@ export default function Navbar() {
           {/* Solo mostramos esto si 'mounted' es true para evitar error de hidratación */}
           {mounted && user ? (
             <div className="flex items-center gap-4">
-              <span className="text-sm font-medium text-gray-700">
-                Hola, {user.name}
-              </span>
+              <Link href="/dashboard" className="flex items-center gap-4 hover:opacity-80">
+                <span className="text-sm font-medium text-gray-700">
+                  Hola, {user.name}
+                </span>
+              </Link>
               <button 
                 onClick={logout} 
                 className="text-xs text-red-500 hover:text-red-700 font-medium transition"

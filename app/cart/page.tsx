@@ -43,7 +43,7 @@ export default function CartPage() {
                 <div key={item.id} className="bg-white p-4 rounded-lg shadow flex gap-4 items-center">
                   
                   {/* Imagen */}
-                  <div className="w-24 h-24 bg-gray-100 rounded-md overflow-hidden flex-shrink-0">
+                  <div className="w-24 h-24 bg-gray-100 rounded-md overflow-hidden shrink-0">
                     <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                   </div>
 
