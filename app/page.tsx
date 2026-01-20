@@ -1,28 +1,31 @@
 
 import AddToCartButton from "@/components/AddToCartButton";
-import CartCounter from "@/components/CartCounter";
 import Navbar from "@/components/Navbar";
-import Image from "next/image";
 import Link from 'next/link'
 
 interface Product {
   id: number;
   name: string;
   price: number;
+  stock: number;
   image: string;
   slug: string;
   category?: string;
 }
 // --- FUNCIÓN PARA PEDIR DATOS A LARAVEL ---
-async function getProducts() {
+async function getProducts(search?: string) {
   // Cambia localhost por 127.0.0.1 si te da problemas
-  const apiUrl = 'http://127.0.0.1:8000/api/products';
+  let apiUrl = 'http://127.0.0.1:8000/api/products';
   
+  if (search) {
+    apiUrl += `?search=${search}`;
+    }
+
   try {
     const res = await fetch(apiUrl, { cache: 'no-store' });
     if (!res.ok) throw new Error('Error API');
     const json = await res.json();
-    console.log(json.data);
+    
     return json.data || [];
   } catch (error) {
     console.error(error);
@@ -31,8 +34,12 @@ async function getProducts() {
 }
 
 // --- PÁGINA PRINCIPAL (SERVER COMPONENT) ---
-export default async function Home() {
-  const products: Product[] = await getProducts();
+export default async function Home({searchParams,}: {searchParams: Promise<{ search?: string }>}) {
+
+  const params = await searchParams;
+  const search = params?.search || '';
+
+  const products: Product[] = await getProducts(search);
 
   return (
     <div className="min-h-screen bg-white text-gray-900 font-sans">
@@ -61,7 +68,9 @@ export default async function Home() {
       {/* 3. CATÁLOGO DE PRODUCTOS */}
       <section id="catalogo" className="max-w-7xl mx-auto px-6 py-20">
         <div className="flex justify-between items-end mb-10">
-          <h2 className="text-2xl font-bold">Recién Llegados</h2>
+          <h2 className="text-2xl font-bold mb-6">
+            {search ? `Resultados para: "${search}"` : 'Novedades'}
+          </h2>
           <a href="#" className="text-sm font-medium text-teal-600 hover:underline">Ver todo &rarr;</a>
         </div>
 

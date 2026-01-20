@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useAuth } from '@/app/store/useAuth';
 import CartCounter from './CartCounter';
 import { useEffect, useState } from 'react';
+import SearchBar from './SearchBar';
 
 export default function Navbar() {
   const { user, logout } = useAuth();
@@ -30,7 +31,9 @@ export default function Navbar() {
         <Link href="/" className="text-2xl font-bold tracking-tighter">
           MI<span className="text-teal-600">TIENDA</span>
         </Link>
-
+        <div className="hidden md:block">
+          <SearchBar /> 
+        </div>
         {/* ENLACES CENTRALES (Desktop) */}
         <div className="hidden md:flex space-x-8 text-sm font-medium text-gray-600">
           <Link href="/" className="hover:text-black transition">Inicio</Link>
