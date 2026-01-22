@@ -66,6 +66,12 @@ export default function DashboardPage() {
             <h1 className="text-3xl font-bold">Mi Cuenta</h1>
             <p className="text-gray-500">Bienvenido de nuevo, {user.name}</p>
           </div>
+          <Link 
+            href="/dashboard/profile"
+            className="bg-black text-white px-4 py-2 rounded hover:bg-gray-800 text-sm font-medium transition"
+          >
+            Editar Perfil
+          </Link>
           <button 
             onClick={() => { logout(); router.push('/'); }}
             className="text-red-600 border border-red-200 px-4 py-2 rounded hover:bg-red-50 text-sm font-medium"
